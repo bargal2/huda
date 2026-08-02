@@ -15,8 +15,10 @@ const Hero = () => {
         });
     };
 
-    // النص المراد عرضه بتأثير الكتابة التدريجية
-    const fullText = "Happy Pride y nor 3eny. 😍🌍\nانا م عارفه ابدأ منين عشان اول مره اتكلم كدا بس الف مليون مبروك ي دودوووو ومبروك ي هيماا مبارك عليكو وعقبال كل مره مبسوطين فيها\nبعيدا بقي م مصدقه ان المزه اللي كانت معايا من صغرنا دلوقتي كبرت وعاوزه تتخطب وشويه وتتجوز وتبعد عننا ولسه م مصدقه والله بس فرحانه ليكي موت والله م مصدقه كبرتي ي بههه وهتتخطبي وبعد كدا م هنعرف نكلمك ربنا يكملك فرحتك ع خير ي نور عيينييييي وان شاء الله اشوفك احلي وارق عروسه ي حبي والله حته كتكوته كدا ان شاء الله يارب ي عيوني وتكمل ليكو احلي فرحه ي روح قلبيي 🌍❤";
+    // النص الجديد
+    const fullText = `Happy Pride y nor 3eny. 😍🌍
+انا م عارفه ابدأ منين عشان اول مره اتكلم كدا بس الف مليون مبروك  ي دودوووو ومبروك ي هيماا مبارك عليكو وعقبال كل مره مبسوطين فيها
+بعيدا بقي م مصدقه ان المزه اللي كانت معايا من صغرنا دلوقتي كبرت وعاوزه تتخطب وشويه وتتجوز وتبعد عننا ولسه م مصدقه والله بس فرحانه ليكي موت  والله م مصدقه كبرتي ي بههه وهتتخطبي وبعد كدا م هنعرف نكلمك ربنا يكملك فرحتك ع خير ي نور عيينييييي وان شاء الله اشوفك احلي وارق عروسه  ي حبي والله  حته كتكوته كدا ان شاء الله  يارب ي عيوني وتكمل ليكو احلي فرحه  ي روح قلبيي 🌍❤`;
 
     // إعدادات حركة الظهور حرف بحرف
     const sentenceVariants = {
@@ -77,14 +79,14 @@ const Hero = () => {
             ))}
 
             {/* 3. المحتوى الرئيسي */}
-            <motion.div style={{ y: y1, opacity }} className="z-20 flex flex-col items-center text-center px-4 max-w-4xl mx-auto">
+            <motion.div style={{ y: y1, opacity }} className="z-20 flex flex-col items-center text-center px-4 max-w-2xl mx-auto w-full">
                 
                 {/* الشارة العلوية */}
                 <motion.div
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.5 }}
-                    className="mb-6 px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md shadow-inner flex items-center gap-3"
+                    className="mb-4 px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md shadow-inner flex items-center gap-3"
                 >
                     <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
@@ -95,24 +97,25 @@ const Hero = () => {
                     </span>
                 </motion.div>
 
-                {/* الاسم بتأثير ذهبي/أبيض متدرج */}
+                {/* الاسم */}
                 <motion.h1
                     initial={{ letterSpacing: "0.5em", filter: "blur(12px)", opacity: 0 }}
                     animate={{ letterSpacing: "0.1em", filter: "blur(0px)", opacity: 1 }}
                     transition={{ duration: 1.5, ease: "circOut" }}
-                    className="text-6xl md:text-[9rem] font-black leading-none mb-6"
+                    className="text-5xl md:text-7xl font-black leading-none mb-4"
                 >
                     <span className="bg-clip-text text-transparent bg-gradient-to-t from-gray-400 via-white to-white drop-shadow-[0_0_35px_rgba(255,255,255,0.3)]">
                         Huda
                     </span>
                 </motion.h1>
 
-                {/* الرسالة العاطفية المضافة بتأثير الكتابة عند الفتح */}
+                {/* الرسالة العاطفية مع السكرول البارز والتصفح المريح */}
                 <motion.div
                     variants={sentenceVariants}
                     initial="hidden"
                     animate="visible"
-                    className="text-sm md:text-lg font-light text-white/90 leading-relaxed tracking-wide bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm max-h-[40vh] overflow-y-auto"
+                    className="w-full text-base font-light text-white/90 leading-relaxed tracking-wide bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-md max-h-[35vh] overflow-y-auto custom-scrollbar text-right dir-rtl shadow-2xl"
+                    dir="rtl"
                 >
                     {fullText.split("").map((char, index) => (
                         <motion.span key={index} variants={letterVariants}>
@@ -127,16 +130,16 @@ const Hero = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.5 }}
-                className="absolute bottom-10 z-20"
+                className="absolute bottom-6 z-20"
             >
                 <button 
                     onClick={scrollToNext}
-                    className="group flex flex-col items-center gap-4 transition-all duration-300"
+                    className="group flex flex-col items-center gap-2 transition-all duration-300"
                 >
-                    <span className="text-[9px] tracking-[0.5em] uppercase text-white/30 group-hover:text-white transition-colors">إكتشف المزيد</span>
-                    <div className="w-[26px] h-[45px] border-[1.5px] border-white/20 rounded-full p-1.5 flex justify-center">
+                    <span className="text-[9px] tracking-[0.5em] uppercase text-white/40 group-hover:text-white transition-colors">إكتشف المزيد</span>
+                    <div className="w-[24px] h-[40px] border-[1.5px] border-white/20 rounded-full p-1 flex justify-center">
                         <motion.div 
-                            animate={{ y: [0, 15, 0] }}
+                            animate={{ y: [0, 12, 0] }}
                             transition={{ duration: 2, repeat: Infinity }}
                             className="w-1 h-2 bg-pink-500 rounded-full shadow-[0_0_10px_#ec4899]"
                         />
@@ -144,7 +147,7 @@ const Hero = () => {
                 </button>
             </motion.div>
 
-            {/* 5. المؤثرات الضوئية الجانبية (Vignette & Glow) */}
+            {/* 5. المؤثرات الضوئية الجانبية */}
             <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#030014] to-transparent pointer-events-none" />
             <div className="absolute -left-[10%] top-[20%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none animate-pulse" />
             <div className="absolute -right-[10%] bottom-[10%] w-[500px] h-[500px] bg-pink-600/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
