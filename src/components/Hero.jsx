@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 const Hero = () => {
@@ -14,29 +14,36 @@ const Hero = () => {
         });
     };
 
-    // النص مقسم بأسطر واضحة
+    // النص المطلوب مقسم بأسطر واضحة
     const lines = [
         "Happy Pride y nor 3eny. 😍🌍",
         "انا م عارفه ابدأ منين عشان اول مره اتكلم كدا بس الف مليون مبروك  ي دودوووو ومبروك ي هيماا مبارك عليكو وعقبال كل مره مبسوطين فيها",
         "بعيدا بقي م مصدقه ان المزه اللي كانت معايا من صغرنا دلوقتي كبرت وعاوزه تتخطب وشويه وتتجوز وتبعد عننا ولسه م مصدقه والله بس فرحانه ليكي موت  والله م مصدقه كبرتي ي بههه وهتتخطبي وبعد كدا م هنعرف نكلمك ربنا يكملك فرحتك ع خير ي نور عيينييييي وان شاء الله اشوفك احلي وارق عروسه  ي حبي والله  حته كتكوته كدا ان شاء الله  يارب ي عيوني وتكمل ليكو احلي فرحه  ي روح قلبيي 🌍❤"
     ];
 
-    // إعدادات حركة الظهور للأسطر والكلمات
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                delay: 0.3,
-                staggerChildren: 0.15, // الفارق الزمني بين ظهور كل سطر والآخر
-            }
-        }
-    };
+    // نص السطر الكامل مجتمعاً لغرض حساب الكتابة التدريجية
+    const fullText = lines.join("\n\n");
 
-    const lineVariants = {
-        hidden: { opacity: 0, y: 10 },
-        visible: { opacity: 1, y: 0 }
-    };
+    const [displayedText, setDisplayedText] = useState("");
+
+    useEffect(() => {
+        let currentIndex = 0;
+        // بدء الكتابة بعد تأخير بسيط (0.5 ثانية) لظهور الصفحة
+        const startTimeout = setTimeout(() => {
+            const interval = setInterval(() => {
+                if (currentIndex < fullText.length) {
+                    setDisplayedText(fullText.slice(0, currentIndex + 1));
+                    currentIndex++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 30); // سرعة الكتابة (كل 30 مللي ثانية ينزل حرف)
+
+            return () => clearInterval(interval);
+        }, 500);
+
+        return () => clearTimeout(startTimeout);
+    }, [fullText]);
 
     return (
         <motion.section
@@ -87,28 +94,17 @@ const Hero = () => {
                     </span>
                 </motion.h1>
 
-                {/* صندوق الرسالة بسكرول مضبوط وتنسيق أسطر منظم */}
+                {/* صندوق الرسالة المزود بتأثير الكتابة الحية ومؤشر الكتابة (Cursor) */}
                 <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
                     dir="rtl"
-                    className="w-full text-sm md:text-base font-normal text-white/90 bg-white/10 p-5 rounded-2xl border border-white/15 backdrop-blur-md max-h-[35vh] overflow-y-auto text-right dir-rtl shadow-2xl space-y-4"
+                    className="w-full text-sm md:text-base font-normal text-white/90 bg-white/10 p-5 rounded-2xl border border-white/15 backdrop-blur-md max-h-[35vh] overflow-y-auto text-right dir-rtl shadow-2xl whitespace-pre-line leading-relaxed"
                 >
-                    {lines.map((line, lineIndex) => (
-                        <motion.p 
-                            key={lineIndex} 
-                            variants={lineVariants}
-                            className="leading-relaxed block"
-                        >
-                            {/* تقسيم السطر إلى كلمات لضمان عدم تقطع الحروف العربية */}
-                            {line.split(" ").map((word, wordIndex) => (
-                                <span key={wordIndex} className="inline-block ml-1">
-                                    {word}
-                                </span>
-                            ))}
-                        </motion.p>
-                    ))}
+                    {displayedText}
+                    {/* مؤشر ينبض يشبه مؤشر الكتابة */}
+                    <span className="inline-block w-1.5 h-4 ml-1 bg-pink-500 animate-pulse align-middle" />
                 </motion.div>
             </motion.div>
 
